@@ -1,0 +1,8 @@
+aiosqlite==0.22.1
+pydantic==2.13.4
+pydantic_core==2.46.4
+pytest-asyncio==1.4.0
+python-dotenv==1.2.2
+ruff==0.15.18
+sanic-ext==25.12.0
+SQLAlchemy==2.0.51
