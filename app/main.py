@@ -4,7 +4,11 @@ from sanic.request import Request
 from app.api.todo import todo_bp
 from app.core import response as resp
 from app.core.config import settings
-from app.core.errors import TodoAlreadyDeletedError, TodoNotDeletedError, TodoNotFoundError
+from app.core.errors import (
+    TodoAlreadyDeletedError,
+    TodoNotDeletedError,
+    TodoNotFoundError,
+)
 from app.db.session import AsyncSessionLocal, engine
 from app.models import Todo  # noqa: F401 — registers model with Base.metadata
 
@@ -14,6 +18,7 @@ app = Sanic("todo-app")
 @app.before_server_start
 async def setup_db(app, loop):
     from app.db.base import Base
+
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
